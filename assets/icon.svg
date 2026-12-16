@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clean Sovereign Squircle Tile (Zero Outer Shadow Bleed) -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#0B1220"/>
+  <rect x="26" y="26" width="460" height="460" rx="106" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- Root Scheme Mark (//.) Optically Centered inside [24..488] -->
+  <line x1="100" y1="384" x2="212" y2="128" stroke="#38BDF8" stroke-width="72" stroke-linecap="round"/>
+  <line x1="228" y1="384" x2="340" y2="128" stroke="#38BDF8" stroke-width="72" stroke-linecap="round"/>
+  <circle cx="396" cy="360" r="52" fill="#10B981"/>
+</svg>

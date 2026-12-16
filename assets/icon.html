@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 512px;
+    height: 512px;
+    background: transparent;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Canvas -->
+    <linearGradient id="bgGrad" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="50%" stop-color="#070C1E"/>
+      <stop offset="100%" stop-color="#030611"/>
+    </linearGradient>
+
+    <!-- Squircle Border Subtle Specular Glow -->
+    <linearGradient id="borderGrad" x1="120" y1="28" x2="392" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.5"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Core Radiant Anycast Glow -->
+    <radialGradient id="coreGlow" cx="256" cy="256" r="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hex Beam Gradient A (Top to Center) -->
+    <linearGradient id="beamTop" x1="256" y1="110" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#00F2FE"/>
+    </linearGradient>
+
+    <!-- Hex Beam Gradient B (Bottom-Left to Center) -->
+    <linearGradient id="beamLeft" x1="130" y1="330" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <!-- Hex Beam Gradient C (Bottom-Right to Center) -->
+    <linearGradient id="beamRight" x1="382" y1="330" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#00F2FE"/>
+    </linearGradient>
+
+    <!-- Outer Sovereign Prism Stroke -->
+    <linearGradient id="prismStroke" x1="120" y1="90" x2="392" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="shadowBase" x="0" y="0" width="512" height="512" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+
+    <filter id="glowCenter" x="140" y="140" width="232" height="232" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#00F2FE" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Modern Squircle Base -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2.5" filter="url(#shadowBase)"/>
+
+  <!-- Ambient Glow Behind Core -->
+  <circle cx="256" cy="256" r="170" fill="url(#coreGlow)"/>
+
+  <!-- Orbital Precision Network Latitude Rings (Sovereign Namespace Rings) -->
+  <circle cx="256" cy="256" r="162" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.2" stroke-dasharray="6 10"/>
+  <ellipse cx="256" cy="256" rx="162" ry="76" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.28" transform="rotate(-28 256 256)"/>
+
+  <!-- Sovereign Hex Prism (Sovereign Namespace Geometry) -->
+  <!-- Outer Hexagon Points: (256, 96), (394, 176), (394, 336), (256, 416), (118, 336), (118, 176) -->
+  <polygon points="256,96 394,176 394,336 256,416 118,336 118,176" 
+           fill="none" stroke="url(#prismStroke)" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Internal 3-Way Anycast Convergence Struts (Direct Socket Routing Pathways) -->
+  <!-- Top Node to Center -->
+  <line x1="256" y1="96" x2="256" y2="256" stroke="url(#beamTop)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Bottom-Left Node to Center -->
+  <line x1="118" y1="336" x2="256" y2="256" stroke="url(#beamLeft)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Bottom-Right Node to Center -->
+  <line x1="394" y1="336" x2="256" y2="256" stroke="url(#beamRight)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Anycast Peripheral Node Beacons -->
+  <!-- Vertex 1: Top (Root Authority) -->
+  <circle cx="256" cy="96" r="10" fill="#38BDF8"/>
+  <circle cx="256" cy="96" r="18" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.45"/>
+
+  <!-- Vertex 2: Top-Right Secondary Node -->
+  <circle cx="394" cy="176" r="7" fill="#0284C7"/>
+
+  <!-- Vertex 3: Bottom-Right Anycast Node -->
+  <circle cx="394" cy="336" r="10" fill="#10B981"/>
+  <circle cx="394" cy="336" r="18" stroke="#10B981" stroke-width="2" stroke-opacity="0.45"/>
+
+  <!-- Vertex 4: Bottom Root Anchor -->
+  <circle cx="256" cy="416" r="7" fill="#0284C7"/>
+
+  <!-- Vertex 5: Bottom-Left Client Node -->
+  <circle cx="118" cy="336" r="10" fill="#38BDF8"/>
+  <circle cx="118" cy="336" r="18" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.45"/>
+
+  <!-- Vertex 6: Top-Left Secondary Node -->
+  <circle cx="118" cy="176" r="7" fill="#0284C7"/>
+
+  <!-- Central Sovereign Nexus (The Sovereign Root Core) -->
+  <g filter="url(#glowCenter)">
+    <!-- Central Outer Ring -->
+    <circle cx="256" cy="256" r="38" fill="#081026" stroke="#38BDF8" stroke-width="4"/>
+    
+    <!-- Central Diamond Prism -->
+    <polygon points="256,232 278,256 256,280 234,256" fill="#00F2FE"/>
+    
+    <!-- Center Core Spark -->
+    <circle cx="256" cy="256" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>
+
+</body>
+</html>

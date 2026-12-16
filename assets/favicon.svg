@@ -1,0 +1,12 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .slash { stroke: #0284C7; }
+    .dot { fill: #10B981; }
+    @media (prefers-color-scheme: dark) {
+      .slash { stroke: #38BDF8; }
+    }
+  </style>
+  <line class="slash" x1="12.5" y1="48" x2="26.5" y2="16" stroke-width="9" stroke-linecap="round"/>
+  <line class="slash" x1="28.5" y1="48" x2="42.5" y2="16" stroke-width="9" stroke-linecap="round"/>
+  <circle class="dot" cx="49.5" cy="45" r="6.5"/>
+</svg>

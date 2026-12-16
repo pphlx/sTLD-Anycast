@@ -1,0 +1,66 @@
+name: Release & Provenance (sTLD-Anycast)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify release assets & SHA256 checksums
+        id: verify
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION=$(sed -n 's/.*sTLD-Anycast-v\([0-9.]*\)-.*/\1/p' install.sh | head -n1)
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          FILES=(
+            "sTLD-Anycast-Setup.exe"
+            "sTLD-Anycast-v${VERSION}-windows-amd64.zip"
+            "sTLD-Anycast-v${VERSION}-linux-amd64.tar.gz"
+            "sTLD-Anycast-v${VERSION}-darwin-arm64.tar.gz"
+          )
+
+          (
+            cd dist
+            : > SHA256SUMS.txt
+            for f in "${FILES[@]}"; do
+              test -f "$f" || { echo "Missing dist/$f" >&2; exit 1; }
+              sha256sum "$f" >> SHA256SUMS.txt
+              HASH_UPPER=$(sha256sum "$f" | awk '{print toupper($1)}')
+              grep -q "$HASH_UPPER" ../README.md || { echo "README.md missing SHA256 $HASH_UPPER for $f" >&2; exit 1; }
+            done
+            cat SHA256SUMS.txt
+          )
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/sTLD-Anycast-*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/sTLD-Anycast-Setup.exe
+            dist/sTLD-Anycast-v${{ steps.verify.outputs.version }}-windows-amd64.zip
+            dist/sTLD-Anycast-v${{ steps.verify.outputs.version }}-linux-amd64.tar.gz
+            dist/sTLD-Anycast-v${{ steps.verify.outputs.version }}-darwin-arm64.tar.gz
+            dist/SHA256SUMS.txt
