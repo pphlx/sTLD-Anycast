@@ -95,7 +95,7 @@ stld-anycast uninstall
 
 ## 5. Chrome Extension Integration
 
-Install the **[sTLD Anycast](https://github.com/pphlx/sTLD-Chrome)** companion extension for Yandex Browser, address-bar search redirects, and live telemetry:
+Install the **[sTLD Anycast](https://chromewebstore.google.com/detail/stld-anycast-%E2%80%94-sovereign/pmahioaondgdgcbmnlfhmcjpkienbhmc)** companion extension from the Chrome Web Store ([source & ZIP releases](https://github.com/pphlx/sTLD-Chrome)) for Yandex Browser, address-bar search redirects, and live telemetry:
 * Routes any sovereign domain automatically to `127.0.0.1:53535`.
 * Real-time routing telemetry, Direct Origin IP inspection, and ZeroTrustSSL Dual-Signature verification status.
 
