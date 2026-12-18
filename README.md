@@ -60,7 +60,17 @@ irm https://raw.githubusercontent.com/pphlx/sTLD-Anycast/main/install.ps1 | iex
 
 ---
 
-### 🐧 Linux & 🍎 macOS (1-Line Terminal Install)
+### 🍎 macOS (Recommended: 1-Click Universal `.pkg` Installer)
+1. Download **[`sTLD-Anycast-Setup.pkg`](https://github.com/pphlx/sTLD-Anycast/releases/latest/download/sTLD-Anycast-Setup.pkg)** (Universal Binary: Apple Silicon M1–M4 + Intel).
+2. Double-click to open the native macOS Installer wizard (if macOS Gatekeeper warns on first open, go to **System Settings → Privacy & Security → Open Anyway**). It automatically:
+   * Installs **`sTLD Anycast.app`** in `/Applications` (Menu Bar companion) and universal `stld-anycast` in `/usr/local/bin`.
+   * Pulls and trusts the live **ZeroTrustSSL Root CA (G2)** in macOS System Keychain (no separate `.crt` needed).
+   * Enables macOS system Auto-Proxy PAC (`http://127.0.0.1:53535/proxy.pac`) so **Safari, Google Chrome, Edge, and curl** resolve sTLDs out of the box.
+   * Registers the LaunchAgent and starts immediately in your Menu Bar.
+
+---
+
+### 🐧 Linux & CLI Install
 ```bash
 curl -fsSL https://raw.githubusercontent.com/pphlx/sTLD-Anycast/main/install.sh | bash
 ```
@@ -71,10 +81,12 @@ curl -fsSL https://raw.githubusercontent.com/pphlx/sTLD-Anycast/main/install.sh 
 
 | Platform | File | Size | SHA256 Checksum |
 | :--- | :--- | :--- | :--- |
-| **Windows Installer** | `sTLD-Anycast-Setup.exe` | 13.13 MB | `702C30F77D3D3AF2A63F0EBA5512CD58BCC8EDA03293011A88039D7CAC306FAB` |
-| **Windows Portable** | `sTLD-Anycast-v1.0.1-windows-amd64.zip` | 3.02 MB | `8A8D559A3EDF7D8B25F236B2F7847CC44ABCA2795E5C08F510BDDBDF41BFE94C` |
-| **Linux x64** | `sTLD-Anycast-v1.0.1-linux-amd64.tar.gz` | 2.91 MB | `3560CEE7B5C0689C4B8F86753F77F2C9C1304A3A2470C371620FA51481BB61CB` |
-| **macOS ARM64** | `sTLD-Anycast-v1.0.1-darwin-arm64.tar.gz` | 2.70 MB | `4D77D1F880A689A5B685636F1A74B88125BF1703C3F34AED246B32812B819B03` |
+| **Windows Installer** | `sTLD-Anycast-Setup.exe` | 13.13 MB | `E28AE37953D9EC475A65F21378E65958CA4CBE80B601AED08CADFB18741BA23A` |
+| **macOS Universal Installer** | `sTLD-Anycast-Setup.pkg` | CI-built Universal (`arm64`+`amd64`) | Published in `SHA256SUMS.txt` |
+| **Windows Portable** | `sTLD-Anycast-v1.0.1-windows-amd64.zip` | 3.08 MB | `96ABB4B7B3563FB5BEF34C0B39CB52E8E5E8552ACACFAFA6C34E92DCE0E919A5` |
+| **Linux x64** | `sTLD-Anycast-v1.0.1-linux-amd64.tar.gz` | 2.89 MB | `776A6C75196C22ACD44DB2366655B01AE66E6F7F62E6EC1DD4D498F74F0BE08F` |
+| **macOS ARM64 CLI** | `sTLD-Anycast-v1.0.1-darwin-arm64.tar.gz` | 2.70 MB | `6A4E051D6A84D667C07EE95D356BF38C51B5D86624294A73465CED732C1AAC67` |
+| **macOS Intel CLI** | `sTLD-Anycast-v1.0.1-darwin-amd64.tar.gz` | 2.94 MB | `3EF16B8DAB8CBC41E7F7CA69D4831914FAE01448525895FA7E360110EAA8165F` |
 
 ---
 

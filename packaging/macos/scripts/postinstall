@@ -1,0 +1,63 @@
+#!/bin/bash
+set -u
+
+LOG_FILE="/tmp/stld-anycast-pkg-install.log"
+exec > "$LOG_FILE" 2>&1
+
+APP_BIN="/Library/Application Support/sTLD Anycast/stld-anycast"
+APP_BUNDLE="/Applications/sTLD Anycast.app"
+CLI_LINK="/usr/local/bin/stld-anycast"
+MENUBAR_BIN="/Applications/sTLD Anycast.app/Contents/MacOS/sTLD Anycast"
+MENUBAR_PLIST="/Library/LaunchAgents/org.pphlx.stld-anycast.menubar.plist"
+
+chmod 755 "$APP_BIN" "$MENUBAR_BIN" 2>/dev/null || true
+mkdir -p /usr/local/bin
+ln -sf "$APP_BIN" "$CLI_LINK"
+xattr -dr com.apple.quarantine "$APP_BUNDLE" "$APP_BIN" 2>/dev/null || true
+
+# Clean up any legacy per-user ~/.stld-anycast LaunchAgent before starting global LaunchAgent
+CONSOLE_USER=$(stat -f%Su /dev/console 2>/dev/null || true)
+CONSOLE_UID=""
+if [ -n "$CONSOLE_USER" ] && [ "$CONSOLE_USER" != "root" ] && [ "$CONSOLE_USER" != "loginwindow" ]; then
+    CONSOLE_UID=$(id -u "$CONSOLE_USER" 2>/dev/null || true)
+    USER_HOME=$(dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory 2>/dev/null | awk '{print $2}')
+    if [ -n "$USER_HOME" ] && [ -f "$USER_HOME/Library/LaunchAgents/org.pphlx.stld-anycast.plist" ]; then
+        if [ -n "$CONSOLE_UID" ]; then
+            launchctl bootout "gui/${CONSOLE_UID}/org.pphlx.stld-anycast" 2>/dev/null || true
+        fi
+        rm -f "$USER_HOME/Library/LaunchAgents/org.pphlx.stld-anycast.plist"
+    fi
+fi
+
+# Install global LaunchAgent, pull live ZeroTrustSSL Root CA (G2) into System Keychain, enable PAC
+"$APP_BIN" install || true
+
+# Register Menu Bar app LaunchAgent so top-right status icon opens automatically
+cat > "$MENUBAR_PLIST" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.pphlx.stld-anycast.menubar</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Applications/sTLD Anycast.app/Contents/MacOS/sTLD Anycast</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>LimitLoadToSessionType</key>
+    <array>
+        <string>Aqua</string>
+    </array>
+</dict>
+</plist>
+EOF
+chmod 644 "$MENUBAR_PLIST"
+
+if [ -n "$CONSOLE_UID" ]; then
+    launchctl bootout "gui/${CONSOLE_UID}/org.pphlx.stld-anycast.menubar" 2>/dev/null || true
+    launchctl bootstrap "gui/${CONSOLE_UID}" "$MENUBAR_PLIST" 2>/dev/null || true
+fi
+
+exit 0
