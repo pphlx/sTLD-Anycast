@@ -17,7 +17,7 @@ fi
 INSTALL_DIR="$HOME/.stld-anycast"
 mkdir -p "$INSTALL_DIR"
 
-TAR_NAME="sTLD-Anycast-v1.0.0-${OS}-${ARCH}.tar.gz"
+TAR_NAME="sTLD-Anycast-v1.0.1-${OS}-${ARCH}.tar.gz"
 DOWNLOAD_URL="https://github.com/pphlx/sTLD-Anycast/releases/latest/download/${TAR_NAME}"
 
 echo "[*] Downloading sTLD Anycast for ${OS}/${ARCH}..."
@@ -26,6 +26,10 @@ tar -xzf "$INSTALL_DIR/$TAR_NAME" -C "$INSTALL_DIR"
 
 echo "[*] Installing service and Root CA..."
 cd "$INSTALL_DIR"
+BIN_NAME="stld-anycast-${OS}-${ARCH}"
+if [ -f "$BIN_NAME" ]; then
+    cp -f "$BIN_NAME" stld-anycast
+fi
 chmod +x stld-anycast
 ./stld-anycast install
 

@@ -4,7 +4,7 @@
 > Direct Client-to-Origin Sockets • Zero Cloud Relay Bandwidth ($0.00) • RFC 9460 Authority Anchored
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-success.svg)](https://github.com/pphlx/sTLD-Anycast/releases)
+[![Release: v1.0.1](https://img.shields.io/badge/Release-v1.0.1-success.svg)](https://github.com/pphlx/sTLD-Anycast/releases)
 [![Relay Bandwidth: $0.00](https://img.shields.io/badge/Relay_Bandwidth-$0.00_(Zero_Cloud_Cost)-success)](https://pphlx.org)
 
 ---
@@ -67,14 +67,14 @@ curl -fsSL https://raw.githubusercontent.com/pphlx/sTLD-Anycast/main/install.sh 
 
 ---
 
-## 3. Official Release Assets (v1.0.0)
+## 3. Official Release Assets (v1.0.1)
 
 | Platform | File | Size | SHA256 Checksum |
 | :--- | :--- | :--- | :--- |
-| **Windows Installer** | `sTLD-Anycast-Setup.exe` | 13.07 MB | `B80D2A4F5B0769D48580CE09F9363659F537C2E0106721C64BC10216944C2267` |
-| **Windows Portable** | `sTLD-Anycast-v1.0.0-windows-amd64.zip` | 3.01 MB | `4E938D360319613F20095A0131CA7F23BC692040358520CAB5086CA5A5D6456D` |
-| **Linux x64** | `sTLD-Anycast-v1.0.0-linux-amd64.tar.gz` | 2.89 MB | `9B4E4952042E84D2AD7D72B13226FBA53221FC3BC5D007E5A337E8151BC39E76` |
-| **macOS ARM64** | `sTLD-Anycast-v1.0.0-darwin-arm64.tar.gz` | 2.68 MB | `16A6308E190F717ACA3D50F98197C960B2AD00F0A98CDE9142D1FBC321E477E1` |
+| **Windows Installer** | `sTLD-Anycast-Setup.exe` | 13.13 MB | `702C30F77D3D3AF2A63F0EBA5512CD58BCC8EDA03293011A88039D7CAC306FAB` |
+| **Windows Portable** | `sTLD-Anycast-v1.0.1-windows-amd64.zip` | 3.02 MB | `8A8D559A3EDF7D8B25F236B2F7847CC44ABCA2795E5C08F510BDDBDF41BFE94C` |
+| **Linux x64** | `sTLD-Anycast-v1.0.1-linux-amd64.tar.gz` | 2.91 MB | `3560CEE7B5C0689C4B8F86753F77F2C9C1304A3A2470C371620FA51481BB61CB` |
+| **macOS ARM64** | `sTLD-Anycast-v1.0.1-darwin-arm64.tar.gz` | 2.70 MB | `4D77D1F880A689A5B685636F1A74B88125BF1703C3F34AED246B32812B819B03` |
 
 ---
 
